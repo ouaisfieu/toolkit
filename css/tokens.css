@@ -1,0 +1,155 @@
+/* ============================================================
+   TOOLKIT — jetons de conception
+   Une seule source de vérité : couleurs, typographie, rythme.
+   Aucun CDN, aucune dépendance. Les polices sont locales.
+   ============================================================ */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("../assets/fonts/bricolage-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../assets/fonts/publicsans-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains";
+  src: url("../assets/fonts/jetbrains-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Typographie ---- */
+  --titre: "Bricolage", ui-serif, Georgia, serif;
+  --texte: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-base: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.375rem;
+  --t-xl: 1.875rem;
+  --t-2xl: 2.5rem;
+
+  /* ---- Rythme ---- */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 14px;
+  --barre: 264px;         /* largeur de la colonne de navigation */
+  --lisible: 68ch;        /* largeur de lecture confortable */
+
+  /* ---- Clair (par défaut) ---- */
+  --fond: #fbfaf7;
+  --fond-2: #f3f1eb;
+  --fond-3: #e9e6dd;
+  --surface: #ffffff;
+  --surface-2: #f7f5f0;
+  --bord: #ddd8cc;
+  --bord-fort: #c3bcaa;
+  --encre: #1c1a17;
+  --encre-2: #4a453d;
+  --encre-3: #7d766a;
+  --ombre: 0 1px 2px rgba(28, 26, 23, .06), 0 4px 14px rgba(28, 26, 23, .05);
+  --ombre-forte: 0 8px 40px rgba(28, 26, 23, .16);
+
+  /* ---- Les trois encres : voir / juger / agir ---- */
+  --voir: #2d5f7c;
+  --voir-clair: #e3edf3;
+  --juger: #8a4b2a;
+  --juger-clair: #f5e7de;
+  --agir: #35633f;
+  --agir-clair: #e2eee4;
+
+  --accent: var(--voir);
+  --accent-clair: var(--voir-clair);
+
+  /* ---- Sémantique ---- */
+  --ok: #35633f;
+  --alerte: #8a5a12;
+  --danger: #9b2c25;
+  --info: #2d5f7c;
+
+  --transition: 140ms cubic-bezier(.2, .7, .3, 1);
+}
+
+/* ---- Sombre ---- */
+:root[data-theme="sombre"] {
+  --fond: #16151a;
+  --fond-2: #1d1c22;
+  --fond-3: #26252c;
+  --surface: #1f1e25;
+  --surface-2: #26252d;
+  --bord: #34323c;
+  --bord-fort: #4a4854;
+  --encre: #ece9e3;
+  --encre-2: #b8b3aa;
+  --encre-3: #8b867d;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .3);
+  --ombre-forte: 0 8px 44px rgba(0, 0, 0, .55);
+
+  --voir: #7fb4d2;
+  --voir-clair: #1e3542;
+  --juger: #d59a72;
+  --juger-clair: #3a2a1f;
+  --agir: #83c193;
+  --agir-clair: #1e3325;
+
+  --ok: #83c193;
+  --alerte: #d8ab5c;
+  --danger: #e08b83;
+  --info: #7fb4d2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #16151a;
+    --fond-2: #1d1c22;
+    --fond-3: #26252c;
+    --surface: #1f1e25;
+    --surface-2: #26252d;
+    --bord: #34323c;
+    --bord-fort: #4a4854;
+    --encre: #ece9e3;
+    --encre-2: #b8b3aa;
+    --encre-3: #8b867d;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .3);
+    --ombre-forte: 0 8px 44px rgba(0, 0, 0, .55);
+    --voir: #7fb4d2;
+    --voir-clair: #1e3542;
+    --juger: #d59a72;
+    --juger-clair: #3a2a1f;
+    --agir: #83c193;
+    --agir-clair: #1e3325;
+    --ok: #83c193;
+    --alerte: #d8ab5c;
+    --danger: #e08b83;
+    --info: #7fb4d2;
+  }
+}
+
+/* ---- Densité compacte ---- */
+:root[data-densite="compacte"] {
+  --e4: 0.75rem;
+  --e5: 1rem;
+  --e6: 1.5rem;
+  --e7: 2rem;
+  --t-base: 0.875rem;
+}
+
+/* ---- Portées colorées ---- */
+[data-encre="voir"] { --accent: var(--voir); --accent-clair: var(--voir-clair); }
+[data-encre="juger"] { --accent: var(--juger); --accent-clair: var(--juger-clair); }
+[data-encre="agir"] { --accent: var(--agir); --accent-clair: var(--agir-clair); }

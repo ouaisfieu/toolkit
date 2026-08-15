@@ -1,0 +1,78 @@
+/* ============================================================
+   TOOLKIT — impression
+   Ce qui sort de l'imprimante doit pouvoir être posé sur la table
+   d'un·e élu·e sans avoir l'air d'une capture d'écran.
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 18mm;
+}
+
+@media print {
+  /* Les mêmes valeurs quel que soit le thème choisi à l'écran : on n'imprime
+     pas un fond sombre. Les sélecteurs de thème sont répétés pour l'emporter
+     en spécificité sur ceux de tokens.css. */
+  :root, :root[data-theme], :root[data-theme="sombre"], :root[data-theme="clair"] {
+    --fond: #fff; --fond-2: #fff; --fond-3: #f4f4f4;
+    --surface: #fff; --surface-2: #fafafa;
+    --bord: #ccc; --bord-fort: #999;
+    --encre: #000; --encre-2: #333; --encre-3: #666;
+    --ombre: none; --ombre-forte: none;
+    --voir: #234f68; --juger: #7a411f; --agir: #2a5232;
+    --voir-clair: #eef3f7; --juger-clair: #f8efe8; --agir-clair: #eaf2ec;
+  }
+
+  html, body {
+    background: #fff !important; color: #000;
+    overflow: visible !important; height: auto !important;
+  }
+  body { font-size: 10.5pt; line-height: 1.45; }
+
+  #app { display: block !important; height: auto !important; grid-template-rows: auto !important; }
+  .principal { display: block !important; min-height: 0 !important; }
+  .barre, .entete, #toasts, .onglets, dialog, .menu-btn, .voile,
+  .btn, button, input[type="range"], .toile-legende, .no-print { display: none !important; }
+
+  .vue { overflow: visible !important; padding: 0; height: auto !important; flex: none; }
+  .vue > .contenu { max-width: none; }
+
+  .carte, .quadrant, .arbre .etage, .toile-boite, .tableau-enveloppe {
+    border: 1px solid #ccc !important; box-shadow: none !important;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .carte { padding: 8mm; margin-bottom: 6mm; }
+
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  h1 { font-size: 20pt; }
+  h2 { font-size: 15pt; }
+  h3 { font-size: 12pt; }
+
+  a { color: #000; text-decoration: none; }
+  .md a[href^="http"]::after, .prose a[href^="http"]::after {
+    content: " (" attr(href) ")"; font-size: 8pt; color: #555; word-break: break-all;
+  }
+
+  textarea, input, select {
+    border: none !important; background: none !important; padding: 0 !important;
+    color: #000 !important; font-family: var(--texte) !important; font-size: 10.5pt !important;
+    resize: none; overflow: visible; height: auto !important; min-height: 0 !important;
+  }
+  textarea { white-space: pre-wrap; }
+
+  canvas { max-width: 100%; }
+
+  /* Le dossier : une section par page, en-tête et pied de page maison */
+  .dossier-apercu { padding: 0; border: none; }
+  .dossier-apercu section { break-inside: auto; page-break-before: always; margin-bottom: 0; }
+  .dossier-apercu section:first-of-type { page-break-before: avoid; }
+  .dossier-page-titre {
+    min-height: 45vh; display: flex; flex-direction: column; justify-content: center;
+    border-bottom: 2px solid #000; page-break-after: always;
+  }
+  .dossier-page-titre h1 { font-size: 30pt; margin-bottom: 4mm; }
+  .dossier-page-titre .meta { font-size: 10pt; color: #444; }
+
+  .saut { page-break-before: always; }
+  .ensemble { break-inside: avoid; page-break-inside: avoid; }
+}

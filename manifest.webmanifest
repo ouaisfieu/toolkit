@@ -1,0 +1,27 @@
+{
+  "name": "Toolkit — plaidoyer citoyen",
+  "short_name": "Toolkit",
+  "description": "Vingt-deux outils de plaidoyer, une cartographie des acteurs, un carnet de campagne, un éditeur et des cartes de révision. Hors ligne, sans compte, sans serveur.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/toolkit/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    { "src": "./icons/icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Le guide", "url": "./#/guide" },
+    { "name": "Cartographie", "url": "./#/acteurs" },
+    { "name": "Plan d'action", "url": "./#/taches" },
+    { "name": "Dossier", "url": "./#/dossier" }
+  ]
+}

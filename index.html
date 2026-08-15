@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toolkit — poste de travail du plaidoyer citoyen</title>
+<meta name="description" content="Vingt-deux outils de plaidoyer, une cartographie des acteurs, un carnet de campagne, un éditeur et des cartes de révision. Hors ligne, sans compte, sans serveur : tout reste sur votre appareil.">
+<meta name="author" content="Ouaisfieu">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ouaisfieu.github.io/toolkit/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Constellation Ouaisfieu × Yannkeep">
+<meta property="og:title" content="Toolkit — poste de travail du plaidoyer citoyen">
+<meta property="og:description" content="Vingt-deux outils de plaidoyer, une cartographie des acteurs, un carnet de campagne, un éditeur et des cartes de révision. Hors ligne, sans compte, sans serveur.">
+<meta property="og:url" content="https://ouaisfieu.github.io/toolkit/">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:image" content="https://ouaisfieu.github.io/toolkit/icons/icone-512.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icone-192.png">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/print.css" media="print">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Toolkit",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Tout navigateur moderne",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "inLanguage": "fr",
+  "isBasedOn": "https://github.com/ouaisfieu/toolkit",
+  "description": "Poste de travail hors ligne pour le plaidoyer citoyen : 22 outils méthodologiques, cartographie des acteurs, carnet de campagne, éditeur markdown, révision espacée."
+}
+</script>
+
+<!-- Le thème est appliqué avant le premier rendu pour éviter le flash. -->
+<script>
+  try {
+    var r = JSON.parse(localStorage.getItem("toolkit.reglages") || "{}");
+    if (r.theme) document.documentElement.dataset.theme = r.theme;
+    if (r.densite) document.documentElement.dataset.densite = r.densite;
+  } catch (e) {}
+</script>
+</head>
+
+<body>
+<a class="evitement" href="#vue">Aller au contenu</a>
+
+<div id="app">
+  <aside class="barre" id="barre" aria-label="Navigation principale">
+    <div class="marque">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 19V7.5L12 3l8 4.5V19" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M9 19v-6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="12" cy="9.2" r="1.4" fill="currentColor"/>
+      </svg>
+      <span>Toolkit<small>plaidoyer citoyen</small></span>
+    </div>
+    <div class="projet-select">
+      <select id="selecteur-projet" aria-label="Campagne active"></select>
+      <button class="btn icone" id="btn-nouveau-projet" title="Nouvelle campagne" aria-label="Nouvelle campagne">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="barre-pied">
+      <button class="btn fantome mini" id="btn-theme" title="Changer de thème" aria-label="Changer de thème">◐</button>
+      <button class="btn fantome mini" id="btn-aide" title="Raccourcis clavier" aria-label="Raccourcis clavier">?</button>
+      <span class="pousse" style="font-size:var(--t-xs);color:var(--encre-3)" id="etat-sauvegarde">—</span>
+    </div>
+  </aside>
+
+  <main class="principal">
+    <header class="entete">
+      <button class="btn fantome icone menu-btn" id="btn-menu" aria-label="Ouvrir la navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="fil" id="fil"></div>
+      <div class="entete-actions" id="actions-vue"></div>
+      <button class="btn" id="btn-palette" title="Recherche et commandes (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </header>
+    <div class="vue" id="vue" tabindex="-1"></div>
+  </main>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="palette-dlg" aria-label="Recherche et commandes">
+  <div class="palette">
+    <input type="search" id="palette-saisie" placeholder="Chercher un outil, un acteur, une note, une commande…" autocomplete="off" spellcheck="false">
+    <ul id="palette-liste" role="listbox"></ul>
+  </div>
+</dialog>
+
+<dialog id="modale-dlg"><div class="modale" id="modale-corps"></div></dialog>
+
+<noscript>
+  <div style="max-width:60ch;margin:12vh auto;padding:2rem;font-family:system-ui">
+    <h1>JavaScript est nécessaire</h1>
+    <p>Toolkit fonctionne entièrement dans votre navigateur, sans serveur : tout le travail
+    est fait par JavaScript, en local. Activez-le pour utiliser l'application.</p>
+  </div>
+</noscript>
+
+<script type="module" src="./js/boot.js"></script>
+<script nomodule>
+  document.body.innerHTML = '<div style="max-width:60ch;margin:12vh auto;padding:2rem;font-family:system-ui">'
+    + '<h1>Navigateur trop ancien</h1><p>Toolkit utilise les modules JavaScript standard. '
+    + 'Mettez à jour votre navigateur (Firefox, Chrome, Edge ou Safari récents).</p></div>';
+</script>
+</body>
+</html>
